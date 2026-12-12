@@ -1,0 +1,15 @@
+{
+  "name": "yzljc-blogs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "valaxy",
+    "build": "valaxy build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "valaxy": "latest",
+    "valaxy-theme-yun": "latest"
+  }
+}

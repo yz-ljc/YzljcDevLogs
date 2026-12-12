@@ -1,0 +1,20 @@
+node_modules
+dist
+.valaxy
+.DS_Store
+*.local
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# valaxy fuse
+public/valaxy-fuse-list.json
+
+# valaxy rss
+public/feed.xml
+
+# valaxy rss
+public/atom.xml
+
+# valaxy rss
+public/feed.json
