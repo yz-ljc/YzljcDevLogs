@@ -30,7 +30,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund --legacy-peer-deps
+        run: npm install --no-audit --no-fund
 
       - name: Build Valaxy
         # 已配置 public/CNAME（pages.yzljc.top），使用根路径构建即可

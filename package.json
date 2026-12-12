@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "valaxy": "latest",
-    "valaxy-theme-yun": "latest"
+    "valaxy-theme-yun": "latest",
+    "vue": "^3.5.41",
+    "vue-router": "^5.0.0"
   }
 }
