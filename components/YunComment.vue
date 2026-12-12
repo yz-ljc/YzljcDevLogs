@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useAppStore } from 'valaxy'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { giscusConfig } from '../giscus.config'
 
@@ -47,13 +47,10 @@ function syncGiscusTheme() {
   )
 }
 
-onMounted(() => {
-  mountGiscus()
-})
-
-watch(() => route.path, () => {
-  mountGiscus()
-})
+watch([containerRef, () => route.path], ([el]) => {
+  if (el)
+    mountGiscus()
+}, { immediate: true })
 
 watch(giscusTheme, () => {
   syncGiscusTheme()

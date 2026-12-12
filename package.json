@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "valaxy",
-    "build": "valaxy build",
+    "build": "valaxy build --ssg",
     "preview": "vite preview"
   },
   "dependencies": {

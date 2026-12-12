@@ -34,18 +34,6 @@ export default defineSiteConfig({
       icon: 'i-ri-mail-line',
       color: '#3b78b8',
     },
-    {
-      name: '主站',
-      link: 'https://www.yzljc.top/',
-      icon: 'i-ri-home-4-line',
-      color: '#3b78b8',
-    },
-    {
-      name: '项目文档',
-      link: 'https://docs.yzljc.top/',
-      icon: 'i-ri-book-2-line',
-      color: '#3b78b8',
-    },
   ],
   search: {
     enable: true,
