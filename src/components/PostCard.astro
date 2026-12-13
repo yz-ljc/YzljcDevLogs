@@ -1,0 +1,34 @@
+---
+import { estimateReadingTime, formatDate, getExcerpt, type PostEntry } from '@/utils/posts'
+
+interface Props {
+  post: PostEntry
+}
+
+const { post } = Astro.props
+const { minutes } = estimateReadingTime(post.body)
+const excerpt = getExcerpt(post)
+---
+
+<article class="post-card">
+  <a href={`/posts/${post.id}/`}>
+    <div class="post-card-meta">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      <span class="post-card-cat">{post.data.category}</span>
+      <span>约 {minutes} 分钟阅读</span>
+    </div>
+    <h2 class="post-card-title">{post.data.title}</h2>
+    {excerpt && <p class="post-card-desc">{excerpt}</p>}
+  </a>
+  {
+    post.data.tags.length > 0 && (
+      <div class="post-card-tags">
+        {post.data.tags.map((tag) => (
+          <a class="tag-chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+            #{tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+</article>

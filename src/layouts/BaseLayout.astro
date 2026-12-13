@@ -1,0 +1,133 @@
+---
+import '@/styles/global.css'
+import { siteConfig } from '@/site.config'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const { title, description = siteConfig.description } = Astro.props
+const pageTitle = title ? `${title} | ${siteConfig.title}` : siteConfig.title
+const pathname = Astro.url.pathname
+const year = new Date().getFullYear()
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/' || pathname.startsWith('/posts')
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href={siteConfig.favicon} />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href="/rss.xml" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('blog-theme')
+          var mode =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', mode)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand-link" href="/">
+          <img class="brand-avatar" src={siteConfig.avatar} alt={siteConfig.author} width="28" height="28" />
+          <span>{siteConfig.title}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          {
+            siteConfig.nav.map((item) => (
+              <a class:list={['nav-link', { 'nav-link--active': isActive(item.href) }]} href={item.href}>
+                {item.label}
+              </a>
+            ))
+          }
+          <span class="nav-divider" aria-hidden="true"></span>
+          {
+            siteConfig.externalLinks.map((item) => (
+              <a class="nav-link nav-ext" href={item.href} target="_blank" rel="noopener noreferrer">
+                <span>{item.label}</span>
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 11 11 5M6 5h5v5" />
+                </svg>
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="header-actions">
+          <a class="icon-btn" href="/rss.xml" title="RSS 订阅" aria-label="RSS 订阅">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9" />
+              <path d="M4 4a16 16 0 0 1 16 16" />
+              <circle cx="5" cy="19" r="1" />
+            </svg>
+          </a>
+          <button id="theme-toggle" type="button" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      &copy; {siteConfig.since}&ndash;{year} {siteConfig.author}. All rights reserved.
+    </footer>
+
+    <style>
+      .theme-icon-sun {
+        display: none;
+      }
+      :global(html[data-theme='dark']) .theme-icon-sun {
+        display: block;
+      }
+      :global(html[data-theme='dark']) .theme-icon-moon {
+        display: none;
+      }
+    </style>
+
+    <script is:inline>
+      ;(function () {
+        var btn = document.getElementById('theme-toggle')
+        if (!btn) return
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+          var next = current === 'dark' ? 'light' : 'dark'
+          document.documentElement.setAttribute('data-theme', next)
+          try {
+            localStorage.setItem('blog-theme', next)
+          } catch (e) {}
+          window.dispatchEvent(new CustomEvent('blog-theme-change', { detail: next }))
+        })
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+---
+import { readFileSync } from 'node:fs'
+import { giscusConfig } from '@/site.config'
+import widgetStyles from '@/styles/giscus.css?raw'
+
+// Giscus loads the theme inside its iframe, so bundle the CSS into the theme URL.
+function themeUrl(palette: URL) {
+  const colors = readFileSync(palette, 'utf8')
+  return `data:text/css;base64,${Buffer.from(`${colors}\n${widgetStyles}`).toString('base64')}`
+}
+
+const themeUrls = {
+  light: themeUrl(new URL('../../public/giscus-light.css', import.meta.url)),
+  dark: themeUrl(new URL('../../public/giscus-dark.css', import.meta.url)),
+}
+---
+
+<section class="giscus-section" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">讨论</h2>
+  <div id="giscus-container" class="giscus"></div>
+</section>
+
+<style>
+  .giscus-section {
+    margin-block-start: 3rem;
+    padding: clamp(0.875rem, 4vw, 1.75rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1.125rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  h2::before {
+    content: '';
+    width: 1.125rem;
+    height: 0.875rem;
+    border: 2px solid var(--brand);
+    border-radius: 0.375rem 0.375rem 0.375rem 0;
+    background: var(--brand-soft);
+  }
+
+  h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  .giscus :global(iframe.giscus-frame) {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+</style>
+
+<script is:inline define:vars={{ giscusConfig, themeUrls }}>
+  ;(function () {
+    var container = document.getElementById('giscus-container')
+    if (!container) return
+
+    function currentGiscusTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? themeUrls.dark : themeUrls.light
+    }
+
+    var script = document.createElement('script')
+    script.src = 'https://giscus.app/client.js'
+    script.async = true
+    script.crossOrigin = 'anonymous'
+    script.setAttribute('data-repo', giscusConfig.repo)
+    script.setAttribute('data-repo-id', giscusConfig.repoId)
+    script.setAttribute('data-category', giscusConfig.category)
+    script.setAttribute('data-category-id', giscusConfig.categoryId)
+    script.setAttribute('data-mapping', giscusConfig.mapping)
+    script.setAttribute('data-strict', giscusConfig.strict)
+    script.setAttribute('data-reactions-enabled', giscusConfig.reactionsEnabled)
+    script.setAttribute('data-emit-metadata', giscusConfig.emitMetadata)
+    script.setAttribute('data-input-position', giscusConfig.inputPosition)
+    script.setAttribute('data-theme', currentGiscusTheme())
+    script.setAttribute('data-lang', giscusConfig.lang)
+    script.setAttribute('data-loading', giscusConfig.loading)
+    function syncGiscusTheme() {
+      var theme = currentGiscusTheme()
+      script.setAttribute('data-theme', theme)
+      var iframe = container.querySelector('iframe.giscus-frame')
+      if (!iframe || !iframe.contentWindow) return
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: theme } } },
+        'https://giscus.app'
+      )
+    }
+
+    window.addEventListener('blog-theme-change', syncGiscusTheme)
+    container.addEventListener('load', syncGiscusTheme, true)
+    container.before(script)
+  })()
+</script>

@@ -1,0 +1,20 @@
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  --color-canvas-default: #ffffff;
+  --color-canvas-subtle: #f6f6f7;
+  --color-border-default: #e5e7eb;
+  --color-border-muted: #e5e7eb;
+  --color-accent-fg: #3b78b8;
+  --color-accent-emphasis: #3b78b8;
+  --color-accent-muted: rgba(59, 120, 184, 0.35);
+  --color-accent-subtle: rgba(59, 120, 184, 0.1);
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #3b78b8;
+  --color-btn-primary-border: #3b78b8;
+  --color-btn-primary-hover-bg: #2d649e;
+  --color-btn-primary-hover-border: #2d649e;
+  --color-btn-primary-selected-bg: #2d649e;
+  --color-btn-primary-disabled-bg: rgba(59, 120, 184, 0.45);
+  --color-btn-primary-disabled-border: transparent;
+}

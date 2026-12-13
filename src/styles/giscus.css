@@ -1,0 +1,143 @@
+main {
+  font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.gsc-comment-box:not(.gsc-comment-box-is-reply) {
+  border-radius: 0.75rem;
+  background: var(--color-canvas-default);
+}
+
+.gsc-comment > .color-bg-primary {
+  border: 0;
+  background: transparent;
+}
+
+.gsc-comment-box-tabs {
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--color-canvas-subtle);
+}
+
+.gsc-replies.color-bg-inset {
+  background-color: transparent;
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.gsc-comment:has(.gsc-replies) {
+  /* Align the thread with the center of the 30px parent avatar. */
+  --thread-inset: 31px;
+  --thread-branch: 18px;
+  --thread-color: var(--color-accent-muted);
+}
+
+.gsc-comment > div:has(> .gsc-comment-header):has(> .gsc-replies) > :is(.gsc-comment-content, .gsc-comment-footer),
+.gsc-replies > div:not(.gsc-reply) {
+  position: relative;
+  padding-inline-start: calc(var(--thread-inset) + var(--thread-branch));
+}
+
+.gsc-comment > div:has(> .gsc-comment-header):has(> .gsc-replies) > .gsc-comment-footer {
+  margin-block-end: 0;
+  padding-block-end: 0.75rem;
+}
+
+.gsc-comment > div:has(> .gsc-comment-header):has(> .gsc-replies) > :is(.gsc-comment-content, .gsc-comment-footer)::before,
+.gsc-replies > div:not(.gsc-reply)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--thread-inset);
+  width: 1px;
+  background-color: var(--thread-color);
+  pointer-events: none;
+}
+
+.gsc-replies > .gsc-reply {
+  padding-inline-start: calc(var(--thread-inset) + var(--thread-branch));
+}
+
+.gsc-replies > .gsc-reply > .gsc-tl-line {
+  inset-block-start: 0;
+  inset-inline: var(--thread-inset) auto;
+  height: 100%;
+  width: 1px;
+  background-color: var(--thread-color);
+  pointer-events: none;
+}
+
+.gsc-replies > .gsc-reply:last-child > .gsc-tl-line {
+  height: 31px;
+}
+
+.gsc-replies > .gsc-reply > .gsc-tl-line::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline-start: 0;
+  width: var(--thread-branch);
+  border-block-start: 1px solid var(--thread-color);
+}
+
+.gsc-replies .gsc-reply-author-avatar {
+  align-self: flex-start;
+}
+
+.gsc-comments-count-separator,
+.gsc-left-header > em:has(> a[href="https://giscus.app"]) {
+  display: none;
+}
+
+.gsc-comment-box-tabs,
+.gsc-comment-box-bottom {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gsc-comment-box-main,
+.gsc-comment-box-bottom {
+  margin: clamp(0.625rem, 2.5vw, 0.875rem);
+}
+
+.gsc-comment-box-write {
+  border-radius: 0.5rem;
+}
+
+.gsc-comment-box-write:focus-within {
+  box-shadow: 0 0 0 2px var(--color-accent-fg);
+}
+
+.gsc-comment-box-textarea {
+  min-height: 7rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  line-height: 1.55;
+}
+
+.gsc-comment-box-textarea-extras {
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: var(--color-canvas-subtle);
+}
+
+.gsc-comment-box-buttons .btn-primary {
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.gsc-social-reaction-summary-item:not(.has-reacted) {
+  background: var(--color-canvas-default);
+}
+
+.gsc-social-reaction-summary-item:hover:enabled {
+  border-color: var(--color-accent-fg);
+}
+
+/* Giscus uses the same badge class for every repository role. */
+:is(.gsc-comment-author, .gsc-reply-author):has(> a[href="https://github.com/yz-ljc" i]) > div > span.color-box-border-info {
+  font-size: 0;
+}
+
+:is(.gsc-comment-author, .gsc-reply-author):has(> a[href="https://github.com/yz-ljc" i]) > div > span.color-box-border-info::after {
+  content: '作者';
+  font-size: 0.75rem;
+}

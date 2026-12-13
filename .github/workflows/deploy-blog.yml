@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build Valaxy
+      - name: Build Astro
         # 已配置 public/CNAME（pages.yzljc.top），使用根路径构建即可
         run: npm run build
 

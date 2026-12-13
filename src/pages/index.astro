@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PostCard from '@/components/PostCard.astro'
+import { siteConfig } from '@/site.config'
+import { getPublishedPosts } from '@/utils/posts'
+
+const posts = await getPublishedPosts()
+---
+
+<BaseLayout>
+  <section class="home-hero">
+    <div class="home-hero-profile">
+      <img class="home-hero-avatar" src={siteConfig.avatar} alt={siteConfig.author} width="68" height="68" />
+      <div>
+        <h1 class="home-hero-title">{siteConfig.title}</h1>
+        <p class="home-hero-sub">{siteConfig.subtitle}</p>
+      </div>
+    </div>
+    <div class="home-hero-socials">
+      {
+        siteConfig.socials.map((item) => (
+          <a class="social-pill" href={item.href} target="_blank" rel="noopener noreferrer">
+            <span>{item.label}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-label="文章列表">
+    <div class="section-head">
+      <h2 class="section-title">最新文章</h2>
+      <span class="section-meta">共 {posts.length} 篇</span>
+    </div>
+    <div class="post-list">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

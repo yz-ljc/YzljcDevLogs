@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { formatShortDate, getPublishedPosts } from '@/utils/posts'
+
+const posts = await getPublishedPosts()
+const grouped = new Map<number, typeof posts>()
+
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear()
+  if (!grouped.has(year)) grouped.set(year, [])
+  grouped.get(year)!.push(post)
+}
+
+const years = Array.from(grouped.keys()).sort((a, b) => b - a)
+---
+
+<BaseLayout title="归档" description="按时间顺序浏览全部文章">
+  <header class="page-header">
+    <h1 class="page-title">归档</h1>
+    <p class="page-lead">共记录 {posts.length} 篇文章</p>
+  </header>
+
+  {
+    years.map((year) => (
+      <section class="archive-group">
+        <h2 class="archive-year">{year}</h2>
+        <ul class="archive-list">
+          {grouped.get(year)!.map((post) => (
+            <li class="archive-item">
+              <a href={`/posts/${post.id}/`}>
+                <time class="archive-date" datetime={post.data.pubDate.toISOString()}>
+                  {formatShortDate(post.data.pubDate)}
+                </time>
+                <span class="archive-title">{post.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

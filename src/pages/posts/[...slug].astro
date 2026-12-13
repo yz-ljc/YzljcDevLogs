@@ -1,0 +1,100 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Giscus from '@/components/Giscus.astro'
+import { estimateReadingTime, formatDate, getExcerpt, getPublishedPosts, type PostEntry } from '@/utils/posts'
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts()
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }))
+}
+
+interface Props {
+  post: PostEntry
+  prevPost: PostEntry | null
+  nextPost: PostEntry | null
+}
+
+const { post, prevPost, nextPost } = Astro.props
+const { Content, headings } = await render(post)
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
+const { words, minutes } = estimateReadingTime(post.body)
+const description = getExcerpt(post)
+---
+
+<BaseLayout title={post.data.title} description={description}>
+  <div class:list={['article-layout', { 'article-layout--single': toc.length === 0 }]}>
+    <article>
+      <header class="article-header">
+        <a class="article-back" href="/">← 返回文章列表</a>
+        <h1 class="article-title">{post.data.title}</h1>
+        <div class="article-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          <span class="post-card-cat">{post.data.category}</span>
+          <span>{words} 字</span>
+          <span>约 {minutes} 分钟阅读</span>
+        </div>
+        {
+          post.data.tags.length > 0 && (
+            <div class="post-card-tags">
+              {post.data.tags.map((tag) => (
+                <a class="tag-chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        (prevPost || nextPost) && (
+          <nav class="post-pager" aria-label="文章导航">
+            {prevPost ? (
+              <a class="pager-link" href={`/posts/${prevPost.id}/`}>
+                <span class="pager-dir">← 上一篇</span>
+                <span class="pager-title">{prevPost.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {nextPost && (
+              <a class="pager-link pager-link--next" href={`/posts/${nextPost.id}/`}>
+                <span class="pager-dir">下一篇 →</span>
+                <span class="pager-title">{nextPost.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+
+      <Giscus />
+    </article>
+
+    {
+      toc.length > 0 && (
+        <aside class="article-toc" aria-label="文章目录">
+          <p class="article-toc-title">目录</p>
+          <ul>
+            {toc.map((item) => (
+              <li data-depth={item.depth}>
+                <a href={`#${item.slug}`}>{item.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
+</BaseLayout>
