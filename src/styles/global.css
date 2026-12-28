@@ -121,6 +121,7 @@ img {
 }
 
 .nav-link {
+  white-space: nowrap;
   padding: 0.35rem 0.68rem;
   border-radius: var(--radius-sm);
   font-size: 0.86rem;
@@ -140,6 +141,7 @@ img {
 }
 
 .nav-divider {
+  flex-shrink: 0;
   width: 1px;
   height: 14px;
   margin: 0 0.35rem;
@@ -763,6 +765,10 @@ html[data-theme='dark'] .astro-code span {
     overflow-x: auto;
     padding-top: 0.35rem;
     border-top: 1px solid var(--border);
+  }
+
+  .nav-link {
+    padding-inline: clamp(0.25rem, 8vw - 1.35rem, 0.68rem);
   }
 
   .home-hero {
